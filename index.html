@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Artopia</title>
+
+    <!-- Clean Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            background-color: #f5f6f3;
+            font-family: 'Poppins', Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            color: #222;
+        }
+
+        /* Website Header */
+
+        header {
+            background-color: #154d30;
+            color: white;
+            padding: 35px;
+        }
+
+        h1 {
+            color: white;
+            font-size: 40px;
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        /* Navigation Tabs */
+
+        .tabs {
+            background-color: white;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: #333;
+            border: none;
+            padding: 12px 22px;
+            margin: 5px;
+            font-family: 'Poppins', Arial;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .tab-btn:hover {
+            background-color: #e5eee7;
+        }
+
+        .tab-btn.active {
+            background-color: #154d30;
+            color: white;
+        }
+
+        /* Tab Content */
+
+        .tab-content {
+            display: none;
+            padding: 35px 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #154d30;
+            font-size: 28px;
+        }
+
+        /* Artwork Grid */
+
+        .art-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 850px;
+            margin: 30px auto;
+        }
+
+        .art {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .art img {
+            width: 100%;
+            max-width: 300px;
+            height: 230px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .art h3 {
+            margin-bottom: 5px;
+        }
+
+        .art p {
+            color: #666;
+        }
+
+        /* Buttons */
+
+        button {
+            background-color: #154d30;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Poppins', Arial;
+        }
+
+        button:hover {
+            background-color: #236b43;
+        }
+
+        /* Forms */
+
+        input {
+            display: block;
+            margin: 12px auto;
+            padding: 12px;
+            width: 80%;
+            max-width: 350px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: 'Poppins', Arial;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: #154d30;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 600px) {
+            .art-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-btn {
+                padding: 10px;
+                margin: 3px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>Artopia</h1>
+        <p>A marketplace for independent artists.</p>
+    </header>
+
+    <!-- Navigation -->
+
+    <div class="tabs">
+
+        <button class="tab-btn active" onclick="openTab(event, 'home')">
+            Home
+        </button>
+
+        <button class="tab-btn" onclick="openTab(event, 'mission')">
+            Mission Statement
+        </button>
+
+        <button class="tab-btn" onclick="openTab(event, 'sell')">
+            Sell Art
+        </button>
+
+        <button class="tab-btn" onclick="openTab(event, 'signup')">
+            Sign Up
+        </button>
+
+    </div>
+
+
+    <!-- HOME TAB -->
+
+    <div id="home" class="tab-content active">
+
+        <h2>Welcome to Artopia</h2>
+
+        <p>Discover unique artwork created by independent artists.</p>
+
+        <h2>Art For Sale</h2>
+
+        <div class="art-grid">
+
+            <div class="art">
+                <img src="art/stickman.png" alt="Stickman artwork">
+                <h3>Stickman</h3>
+                <p>By Sebastien</p>
+                <p><strong>$3</strong></p>
+                <button>Buy</button>
+            </div>
+
+            <div class="art">
+                <img src="art/GolfCourse.jpg" alt="Golf course artwork">
+                <h3>Golf Course</h3>
+                <p>By Nick</p>
+                <p><strong>$80</strong></p>
+                <button>Buy</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MISSION STATEMENT TAB -->
+
+    <div id="mission" class="tab-content">
+
+        <h2>Our Mission</h2>
+
+        <p>
+            Artopia was created to give independent artists a place
+            to showcase and sell their artwork without relying on
+            large companies or traditional art galleries.
+        </p>
+
+        <p>
+            We believe that everyone should have the opportunity
+            to share their creativity and earn money from their work.
+            Our goal is to make selling art simple, accessible,
+            and affordable for everyone.
+        </p>
+
+    </div>
+
+
+    <!-- SELL ART TAB -->
+
+    <div id="sell" class="tab-content">
+
+        <h2>Sell Your Art</h2>
+
+        <p>
+            Are you an independent artist? Artopia gives you
+            the opportunity to showcase your work and reach
+            potential buyers.
+        </p>
+
+        <p>Join our community and share your creativity!</p>
+
+        <button onclick="openTab(event, 'signup')">
+            Get Started
+        </button>
+
+    </div>
+
+
+    <!-- SIGN UP TAB -->
+
+    <div id="signup" class="tab-content">
+
+        <h2>Create an Account</h2>
+
+        <p>Join Artopia and become part of our community.</p>
+
+        <form>
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Email Address">
+
+            <input type="password" placeholder="Password">
+
+            <button type="button">Sign Up</button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <p>Artopia © 2026 | Supporting Independent Artists</p>
+    </footer>
+
+
+    <!-- JavaScript for Tabs -->
+
+    <script>
+
+        function openTab(event, tabName) {
+
+            var contents = document.getElementsByClassName("tab-content");
+
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+
+            var buttons = document.getElementsByClassName("tab-btn");
+
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.add("active");
+
+            if (event) {
+                event.currentTarget.classList.add("active");
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
